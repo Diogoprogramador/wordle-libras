@@ -1,0 +1,60 @@
+.theme-toggle {
+  background: transparent;
+  border: 2px solid #3a3a3c;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:hover {
+  background: #3a3a3c;
+  transform: scale(1.1);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Light mode styles */
+body.light-mode .theme-toggle {
+  border-color: #5a5a5a;
+}
+
+body.light-mode .theme-toggle:hover {
+  background: #5a5a5a;
+}
+
+/* Media queries para responsividade */
+@media (max-width: 768px) {
+  .theme-toggle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .theme-icon {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .theme-toggle {
+    width: 26px;
+    height: 26px;
+  }
+
+  .theme-icon {
+    font-size: 14px;
+  }
+}

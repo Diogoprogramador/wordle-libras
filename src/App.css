@@ -1,0 +1,670 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: #121213;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Ajuste para modo aprendiz - sem scroll, tudo na tela */
+.app.aprendiz-mode {
+  height: 100vh;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* Ajustar o layout interno no modo aprendiz */
+.app.aprendiz-mode > * {
+  flex-shrink: 0;
+}
+
+/* Ajuste para modo LIBRAS */
+.app {
+  gap: 0;
+}
+
+.app > * {
+  flex-shrink: 0;
+}
+
+/* Para celulares - permitir rolagem e ajustar layout */
+@media (max-width: 768px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+    overflow-x: hidden;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid #3a3a3c;
+  padding: 3px 4px;
+  flex-shrink: 0;
+  overflow: visible;
+  min-height: 30px;
+}
+
+/* Ajuste para header no modo aprendiz */
+.app.aprendiz-mode .header {
+  padding: 1px 2px;
+  margin-bottom: 1px;
+}
+
+.header h1 {
+  font-size: 12px;
+  font-weight: bold;
+  flex: 1;
+  min-width: 0;
+}
+
+.header-controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.reset-button-small {
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.reset-button-small:hover {
+  background: #16a34a;
+  transform: scale(1.1);
+}
+
+.reset-button-small:active {
+  transform: scale(0.95);
+}
+
+.info-button-small {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.info-button-small:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  transform: scale(1.1);
+}
+
+.info-button-small:active {
+  transform: scale(0.95);
+}
+
+.visual-button-small {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.visual-button-small:hover {
+  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+  transform: scale(1.1);
+}
+
+.visual-button-small:active {
+  transform: scale(0.95);
+}
+
+.reset-button {
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.1s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reset-button:hover {
+  background: #16a34a;
+}
+
+.reset-button:active {
+  transform: scale(0.95);
+}
+
+.message {
+  text-align: center;
+  padding: 1px 3px;
+  margin: 0;
+  background: #1e293b;
+  border-radius: 4px;
+  font-size: 8px;
+  font-weight: bold;
+  animation: slideIn 0.3s ease;
+  flex-shrink: 0;
+  border: 1px solid #3a3a3c;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: var(--libras), system-ui, sans-serif;
+  min-height: 16px;
+}
+
+/* Ajuste para mensagem no modo aprendiz */
+.app.aprendiz-mode .message {
+  padding: 1px;
+  margin: 1px 0;
+}
+
+/* Estilos LIBRAS para mensagens */
+.libras-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.4;
+}
+
+.libras-message.aprendiz {
+  gap: 6px;
+}
+
+.portuguese-text {
+  font-size: 14px;
+  color: #f3f4f6;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(79, 70, 229, 0.3);
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(79, 70, 229, 0.5);
+}
+
+.libras-signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  justify-content: center;
+  align-items: center;
+}
+
+.libras-msg-letter {
+  font-size: 28px;
+  font-weight: bold;
+  color: #f3f4f6;
+  font-family: var(--libras), system-ui, sans-serif;
+  display: inline-block;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.libras-msg-letter.trembling {
+  animation: tremble 0.35s ease-in-out infinite;
+}
+
+.libras-msg-letter.accent {
+  position: relative;
+}
+
+.libras-msg-letter.accent::after {
+  content: 'ˋ';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+.libras-msg-letter.tilde {
+  position: relative;
+}
+
+.libras-msg-letter.tilde::after {
+  content: '~';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+.libras-msg-letter.acute {
+  position: relative;
+}
+
+.libras-msg-letter.acute::after {
+  content: '´';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+.libras-msg-letter.space {
+  width: 8px;
+}
+
+@keyframes tremble {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  8% {
+    transform: translateX(-2px) rotate(-2deg) scale(1.1);
+  }
+  16% {
+    transform: translateX(2px) rotate(2deg) scale(1.1);
+  }
+  24% {
+    transform: translateX(-2px) rotate(-2deg) scale(1.1);
+  }
+  32% {
+    transform: translateX(2px) rotate(2deg) scale(1.1);
+  }
+  40% {
+    transform: translateX(-1px) rotate(-1deg) scale(1.08);
+  }
+  48% {
+    transform: translateX(1px) rotate(1deg) scale(1.08);
+  }
+  56% {
+    transform: translateX(-1px) rotate(-1deg) scale(1.05);
+  }
+  64% {
+    transform: translateX(1px) rotate(1deg) scale(1.05);
+  }
+  72% {
+    transform: translateX(-1px) rotate(-1deg) scale(1.03);
+  }
+  80% {
+    transform: translateX(1px) rotate(1deg) scale(1.03);
+  }
+  88% {
+    transform: translateX(-1px) rotate(-1deg) scale(1.02);
+  }
+  96% {
+    transform: translateX(1px) rotate(1deg) scale(1.02);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media queries para responsividade */
+@media (max-width: 768px) {
+  .app {
+    padding: 2px;
+  }
+
+  .header {
+    margin-bottom: 2px;
+    padding-bottom: 2px;
+  }
+
+  .header h1 {
+    font-size: 16px;
+  }
+
+  .header-controls {
+    gap: 6px;
+  }
+
+  .reset-button-small {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .info-button-small {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .message {
+    font-size: 14px;
+    padding: 4px;
+    margin: 2px 0;
+  }
+
+  .libras-msg-letter {
+    font-size: 28px;
+  }
+
+  .libras-message {
+    gap: 2px;
+  }
+
+  .libras-msg-letter.space {
+    width: 8px;
+  }
+
+  .reset-button {
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 2px;
+  }
+
+  .header {
+    padding: 0 3px;
+    margin-bottom: 2px;
+  }
+
+  .header h1 {
+    font-size: 14px;
+  }
+
+  .header-controls {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .reset-button-small {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .info-button-small {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .message {
+    font-size: 12px;
+    padding: 3px;
+    margin: 2px 0;
+  }
+
+  .libras-msg-letter {
+    font-size: 24px;
+  }
+
+  .libras-message {
+    gap: 2px;
+  }
+
+  .libras-msg-letter.space {
+    width: 6px;
+  }
+
+  .reset-button {
+    padding: 8px 16px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding: 2px;
+  }
+
+  .header {
+    padding: 0 2px;
+    margin-bottom: 1px;
+  }
+
+  .header h1 {
+    font-size: 12px;
+  }
+
+  .header-controls {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .reset-button-small {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .info-button-small {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .message {
+    font-size: 10px;
+    padding: 2px;
+    margin: 1px 0;
+  }
+
+  .libras-msg-letter {
+    font-size: 20px;
+  }
+
+  .libras-message {
+    gap: 1px;
+  }
+
+  .libras-msg-letter.space {
+    width: 4px;
+  }
+}
+
+/* Para tablets e PCs */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app {
+    padding: 4px;
+  }
+
+  .header {
+    margin-bottom: 3px;
+    padding-bottom: 3px;
+  }
+
+  .header h1 {
+    font-size: 14px;
+  }
+
+  .header-controls {
+    gap: 5px;
+  }
+
+  .reset-button-small {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .message {
+    font-size: 11px;
+    padding: 5px;
+    margin: 3px 0;
+  }
+
+  .libras-msg-letter {
+    font-size: 28px;
+  }
+
+  .libras-message {
+    gap: 2px;
+  }
+
+  .libras-msg-letter.space {
+    width: 8px;
+  }
+
+  .reset-button {
+    padding: 5px 14px;
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app {
+    padding: 6px;
+  }
+
+  .header {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+  }
+
+  .header h1 {
+    font-size: 16px;
+  }
+
+  .header-controls {
+    gap: 6px;
+  }
+
+  .reset-button-small {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .info-button-small {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .message {
+    font-size: 12px;
+    padding: 6px;
+    margin: 4px 0;
+  }
+
+  .libras-msg-letter {
+    font-size: 30px;
+  }
+
+  .libras-message {
+    gap: 2px;
+  }
+
+  .libras-msg-letter.space {
+    width: 8px;
+  }
+
+  .instructions {
+    margin-top: 4px;
+    padding: 6px;
+  }
+
+  .reset-button {
+    padding: 6px 16px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .app {
+    padding: 8px;
+  }
+
+  .header {
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .reset-button-small {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .message {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .libras-msg-letter {
+    font-size: 32px;
+  }
+
+  .libras-message {
+    gap: 2px;
+  }
+
+  .libras-msg-letter.space {
+    width: 10px;
+  }
+}

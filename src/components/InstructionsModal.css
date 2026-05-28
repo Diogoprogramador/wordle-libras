@@ -1,0 +1,621 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid #3a3a3c;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #3a3a3c;
+}
+
+.modal-title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-title h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #f3f4f6;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.title-word {
+  font-size: 28px;
+  font-weight: bold;
+  color: #f3f4f6;
+  margin: 0;
+  font-family: var(--libras), system-ui, sans-serif;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+/* Informações do modo */
+.mode-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(79, 70, 229, 0.2);
+  border: 2px solid rgba(79, 70, 229, 0.5);
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.mode-icon {
+  font-size: 24px;
+}
+
+.mode-description {
+  font-size: 16px;
+  color: #f3f4f6;
+  font-weight: 600;
+}
+
+.aprendiz-info {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.libras-info {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+/* Texto em português para modo aprendiz */
+.portuguese-text {
+  font-size: 14px;
+  color: #9ca3af;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.portuguese-explanation {
+  font-size: 14px;
+  color: #9ca3af;
+  margin: 8px 0 0 0;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.modal-content.aprendiz .section-title {
+  flex-wrap: wrap;
+}
+
+.instruction-section {
+  margin-bottom: 24px;
+}
+
+.instruction-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.section-title h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #f3f4f6;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.section-icon {
+  font-size: 20px;
+}
+
+.section-text {
+  margin-bottom: 8px;
+}
+
+.section-text p {
+  font-size: 15px;
+  color: #d1d5db;
+  line-height: 1.5;
+  margin: 0 0 8px 0;
+  font-family: system-ui, sans-serif;
+}
+
+.tip {
+  background: rgba(79, 70, 229, 0.2);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 3px solid #6366f1;
+  font-style: italic;
+}
+
+/* Estilos LIBRAS */
+.libras-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  line-height: 1.8;
+  align-items: center;
+}
+
+.libras-word {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  line-height: 1.4;
+  align-items: center;
+}
+
+.libras-letter {
+  font-size: 36px;
+  font-weight: bold;
+  color: #f3f4f6;
+  font-family: var(--libras), system-ui, sans-serif;
+  display: inline-block;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.libras-letter.trembling {
+  animation: tremble 0.35s ease-in-out infinite;
+}
+
+.libras-letter.accent {
+  position: relative;
+}
+
+.libras-letter.accent::after {
+  content: 'ˋ';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+.libras-letter.tilde {
+  position: relative;
+}
+
+.libras-letter.tilde::after {
+  content: '~';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+.libras-letter.acute {
+  position: relative;
+}
+
+.libras-letter.acute::after {
+  content: '´';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+@keyframes tremble {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  8% {
+    transform: translateX(-3px) rotate(-3deg) scale(1.1);
+  }
+  16% {
+    transform: translateX(3px) rotate(3deg) scale(1.1);
+  }
+  24% {
+    transform: translateX(-3px) rotate(-3deg) scale(1.1);
+  }
+  32% {
+    transform: translateX(3px) rotate(3deg) scale(1.1);
+  }
+  40% {
+    transform: translateX(-2px) rotate(-2deg) scale(1.08);
+  }
+  48% {
+    transform: translateX(2px) rotate(2deg) scale(1.08);
+  }
+  56% {
+    transform: translateX(-2px) rotate(-2deg) scale(1.05);
+  }
+  64% {
+    transform: translateX(2px) rotate(2deg) scale(1.05);
+  }
+  72% {
+    transform: translateX(-1px) rotate(-1deg) scale(1.03);
+  }
+  80% {
+    transform: translateX(1px) rotate(1deg) scale(1.03);
+  }
+  88% {
+    transform: translateX(-1px) rotate(-1deg) scale(1.02);
+  }
+  96% {
+    transform: translateX(1px) rotate(1deg) scale(1.02);
+  }
+}
+
+.rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rules-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #3a3a3c;
+}
+
+.rules-list li:last-child {
+  border-bottom: none;
+}
+
+.rule-correct,
+.rule-present,
+.rule-absent {
+  font-size: 24px;
+  min-width: 32px;
+}
+
+.rule-text-libras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.rule-text {
+  font-size: 15px;
+  color: #d1d5db;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+.rule-text strong {
+  color: #f3f4f6;
+  font-weight: bold;
+}
+
+.how-to-play {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.how-to-play li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  color: #d1d5db;
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: system-ui, sans-serif;
+}
+
+.how-to-play li::before {
+  content: '•';
+  color: #6366f1;
+  font-size: 24px;
+  line-height: 1;
+  margin-top: -2px;
+}
+
+.modal-footer {
+  padding: 20px 24px;
+  border-top: 1px solid #3a3a3c;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-button {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+  font-family: system-ui, sans-serif;
+}
+
+.modal-button.aprendiz {
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-button:hover {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.5);
+}
+
+.modal-button:active {
+  transform: translateY(0);
+}
+
+/* Media queries para responsividade */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 16px;
+  }
+
+  .modal-content {
+    max-width: 100%;
+    max-height: 95vh;
+  }
+
+  .modal-header {
+    padding: 16px 20px;
+  }
+
+  .title-word {
+    font-size: 22px;
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .section-icon {
+    font-size: 18px;
+  }
+
+  .libras-letter {
+    font-size: 32px;
+  }
+
+  .libras-text {
+    gap: 2px;
+  }
+
+  .libras-word {
+    gap: 2px;
+  }
+
+  .rules-list li {
+    padding: 10px 0;
+  }
+
+  .rule-correct,
+  .rule-present,
+  .rule-absent {
+    font-size: 20px;
+    min-width: 28px;
+  }
+
+  .rule-text-libras {
+    gap: 3px;
+  }
+
+  .rule-text {
+    font-size: 14px;
+    font-family: var(--libras), system-ui, sans-serif;
+  }
+
+  .how-to-play li {
+    font-size: 14px;
+    font-family: var(--libras), system-ui, sans-serif;
+  }
+
+  .modal-footer {
+    padding: 16px 20px;
+  }
+
+  .modal-button {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .title-word {
+    font-size: 20px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .instruction-section {
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    font-size: 16px;
+  }
+
+  .libras-letter {
+    font-size: 30px;
+  }
+
+  .libras-text {
+    gap: 1px;
+  }
+
+  .libras-word {
+    gap: 1px;
+  }
+
+  .rules-list li {
+    padding: 8px 0;
+    gap: 10px;
+  }
+
+  .rule-correct,
+  .rule-present,
+  .rule-absent {
+    font-size: 18px;
+    min-width: 24px;
+  }
+
+  .rule-text-libras {
+    gap: 2px;
+  }
+
+  .rule-text {
+    font-size: 13px;
+    font-family: var(--libras), system-ui, sans-serif;
+  }
+
+  .how-to-play li {
+    font-size: 13px;
+    padding: 8px 0;
+    font-family: var(--libras), system-ui, sans-serif;
+  }
+
+  .modal-footer {
+    padding: 14px 16px;
+  }
+
+  .modal-button {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .title-word {
+    font-size: 18px;
+  }
+
+  .section-icon {
+    font-size: 14px;
+  }
+
+  .libras-letter {
+    font-size: 28px;
+  }
+
+  .libras-text {
+    gap: 1px;
+  }
+
+  .libras-word {
+    gap: 1px;
+  }
+
+  .rule-text-libras {
+    gap: 2px;
+  }
+
+  .rule-text {
+    font-size: 12px;
+    font-family: var(--libras), system-ui, sans-serif;
+  }
+
+  .how-to-play li {
+    font-size: 12px;
+    font-family: var(--libras), system-ui, sans-serif;
+  }
+
+  .modal-button {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+}

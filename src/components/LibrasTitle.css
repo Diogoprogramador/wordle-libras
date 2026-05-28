@@ -1,0 +1,180 @@
+.libras-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  margin: 4px 0;
+  padding: 4px;
+  font-family: var(--libras);
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.libras-title-letter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.15) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 4px;
+  padding: 3px 2px;
+  min-width: 18px;
+  min-height: 24px;
+  box-shadow: 0 3px 6px rgba(139, 92, 246, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.2s ease;
+}
+
+.libras-title-letter:hover {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 5px 10px rgba(139, 92, 246, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  border-color: rgba(139, 92, 246, 0.6);
+}
+
+.libras-title-sign {
+  font-size: 14px;
+  font-weight: bold;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(139, 92, 246, 0.5);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  line-height: 1;
+}
+
+/* Animação tremendo para letras Ç */
+@keyframes tremble-title {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translateX(-3px) rotate(-3deg) scale(1.05);
+  }
+  20% {
+    transform: translateX(3px) rotate(3deg) scale(1.05);
+  }
+  30% {
+    transform: translateX(-3px) rotate(-3deg) scale(1.05);
+  }
+  40% {
+    transform: translateX(3px) rotate(3deg) scale(1.05);
+  }
+  50% {
+    transform: translateX(-2px) rotate(-2deg) scale(1.03);
+  }
+  60% {
+    transform: translateX(2px) rotate(2deg) scale(1.03);
+  }
+  70% {
+    transform: translateX(-2px) rotate(-2deg) scale(1.03);
+  }
+  80% {
+    transform: translateX(2px) rotate(2deg) scale(1.03);
+  }
+  90% {
+    transform: translateX(-1px) rotate(-1deg) scale(1.02);
+  }
+}
+
+.libras-title-letter.trembling {
+  animation: tremble-title 0.6s ease-in-out infinite;
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.4) 0%, rgba(202, 138, 4, 0.3) 100%);
+  border-color: rgba(234, 179, 8, 0.6);
+  box-shadow: 0 3px 6px rgba(234, 179, 8, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.libras-title-letter.trembling .libras-title-sign {
+  color: #fbbf24;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 12px rgba(251, 191, 36, 0.6);
+}
+
+/* Responsividade para celulares pequenos */
+@media (max-width: 480px) {
+  .libras-title {
+    gap: 1px;
+    padding: 2px;
+    margin: 2px 0;
+  }
+
+  .libras-title-letter {
+    min-width: 14px;
+    min-height: 20px;
+    padding: 2px 1px;
+  }
+
+  .libras-title-sign {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .libras-title {
+    gap: 1px;
+    padding: 1px;
+    margin: 1px 0;
+  }
+
+  .libras-title-letter {
+    min-width: 12px;
+    min-height: 16px;
+    padding: 1px 1px;
+  }
+
+  .libras-title-sign {
+    font-size: 10px;
+  }
+}
+
+/* Responsividade para tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .libras-title {
+    gap: 3px;
+    padding: 5px;
+    margin: 5px 0;
+  }
+
+  .libras-title-letter {
+    min-width: 22px;
+    min-height: 28px;
+    padding: 4px 3px;
+  }
+
+  .libras-title-sign {
+    font-size: 18px;
+  }
+}
+
+/* Responsividade para PC */
+@media (min-width: 1024px) {
+  .libras-title {
+    gap: 3px;
+    padding: 6px;
+    margin: 6px 0;
+  }
+
+  .libras-title-letter {
+    min-width: 26px;
+    min-height: 32px;
+    padding: 5px 4px;
+  }
+
+  .libras-title-sign {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .libras-title {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .libras-title-letter {
+    min-width: 30px;
+    min-height: 36px;
+    padding: 6px 5px;
+  }
+
+  .libras-title-sign {
+    font-size: 24px;
+  }
+}

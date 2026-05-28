@@ -1,0 +1,747 @@
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px auto 0;
+  max-width: 100%;
+  width: 100%;
+  padding: 0 2px;
+  flex: 1;
+  animation: fadeIn 0.5s ease-in;
+  min-height: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tremble {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  8% {
+    transform: translateX(-5px) rotate(-5deg) scale(1.15);
+  }
+  16% {
+    transform: translateX(5px) rotate(5deg) scale(1.15);
+  }
+  24% {
+    transform: translateX(-5px) rotate(-5deg) scale(1.15);
+  }
+  32% {
+    transform: translateX(5px) rotate(5deg) scale(1.15);
+  }
+  40% {
+    transform: translateX(-4px) rotate(-4deg) scale(1.12);
+  }
+  48% {
+    transform: translateX(4px) rotate(4deg) scale(1.12);
+  }
+  56% {
+    transform: translateX(-3px) rotate(-3deg) scale(1.1);
+  }
+  64% {
+    transform: translateX(3px) rotate(3deg) scale(1.1);
+  }
+  72% {
+    transform: translateX(-2px) rotate(-2deg) scale(1.08);
+  }
+  80% {
+    transform: translateX(2px) rotate(2deg) scale(1.08);
+  }
+  88% {
+    transform: translateX(-1px) rotate(-1deg) scale(1.05);
+  }
+  96% {
+    transform: translateX(1px) rotate(1deg) scale(1.05);
+  }
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 1px;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+/* Ajustar gap das rows no modo aprendiz */
+.keyboard.aprendiz .keyboard-row {
+  gap: 1px;
+}
+
+.key {
+  min-width: 28px;
+  height: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 8px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  flex: 1;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Ajustar altura das teclas no modo aprendiz - igual ao LIBRAS */
+.keyboard.aprendiz .key {
+  height: 50px;
+  min-width: 28px;
+  font-size: 8px;
+  padding: 2px;
+}
+
+/* Aumentar tamanho das letras no modo aprendiz */
+.keyboard.aprendiz .key-letter {
+  font-size: 8px;
+  padding: 1px 2px;
+}
+
+/* Aumentar tamanho dos sinais no modo aprendiz - igual ao LIBRAS */
+.keyboard.aprendiz .key-emoji {
+  font-size: 14px;
+}
+
+/* Ajustar espaçamento do teclado no modo aprendiz - igual ao LIBRAS */
+.keyboard.aprendiz {
+  gap: 1px;
+  margin: 2px auto 0;
+  padding: 0 2px;
+}
+
+.key:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.key:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Linha 1: Azul Vibrante (Q-P) */
+.key.row-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-color: #2563eb;
+  box-shadow: 0 3px 6px rgba(59, 130, 246, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.key.row-blue:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  border-color: #3b82f6;
+  box-shadow: 0 5px 10px rgba(59, 130, 246, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Linha 2: Roxo Vibrante (A-Ç) */
+.key.row-purple {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  border-color: #7c3aed;
+  box-shadow: 0 3px 6px rgba(139, 92, 246, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.key.row-purple:hover {
+  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+  border-color: #8b5cf6;
+  box-shadow: 0 5px 10px rgba(139, 92, 246, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Linha 3: Laranja Vibrante (Z-M) */
+.key.row-orange {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border-color: #ea580c;
+  box-shadow: 0 3px 6px rgba(249, 115, 22, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.key.row-orange:hover {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  border-color: #f97316;
+  box-shadow: 0 5px 10px rgba(249, 115, 22, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Teclas especiais: Verde Vibrante */
+.key.special {
+  font-size: 6px;
+  min-width: 80px;
+  height: 42px;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #059669;
+  box-shadow: 0 3px 6px rgba(16, 185, 129, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.key.special:hover {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  border-color: #10b981;
+  box-shadow: 0 5px 10px rgba(16, 185, 129, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+.key.correct {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  border-color: #16a34a;
+  box-shadow: 0 3px 6px rgba(34, 197, 94, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  animation: pulse-correct 0.3s ease;
+}
+
+@keyframes pulse-correct {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.key.present {
+  background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+  border-color: #ca8a04;
+  box-shadow: 0 3px 6px rgba(234, 179, 8, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  animation: pulse-present 0.3s ease;
+}
+
+@keyframes pulse-present {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.key.absent {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  border-color: #4b5563;
+  opacity: 0.85;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.15);
+}
+
+.key.default {
+  /* Cores padrão por já estarem nas classes de linha */
+}
+
+.key-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  color: white;
+  font-family: var(--libras);
+}
+
+.key-emoji {
+  font-size: 16px;
+  line-height: 1;
+  font-family: var(--libras);
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 8px rgba(255, 255, 255, 0.3);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Ajustar tamanho do emoji no modo aprendiz */
+.keyboard.aprendiz .key-emoji {
+  font-size: 16px;
+}
+
+.key-letter {
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.2;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 4px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-family: system-ui, sans-serif; /* Fonte normal para letras em português */
+  color: #fff;
+}
+
+/* Esconder letra no modo LIBRAS */
+.key-sign.libras .key-letter {
+  display: none;
+}
+
+/* Garantir que letras apareçam no modo aprendiz */
+.key-sign.aprendiz .key-letter {
+  display: block;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1.2;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 4px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  margin-top: 2px;
+  font-family: system-ui, sans-serif; /* Fonte normal para letras em português */
+}
+
+.key-sign.aprendiz {
+  gap: 2px;
+}
+
+/* Animação específica para a letra Ç */
+.key-sign.trembling .key-emoji {
+  animation: tremble 0.35s ease-in-out infinite;
+}
+
+/* Estilo para letras com acento */
+.key-sign.accent .key-emoji {
+  position: relative;
+}
+
+.key-sign.accent .key-emoji::after {
+  content: 'ˋ';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+.key-sign.tilde .key-emoji {
+  position: relative;
+}
+
+.key-sign.tilde .key-emoji::after {
+  content: '~';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+.key-sign.acute .key-emoji {
+  position: relative;
+}
+
+.key-sign.acute .key-emoji::after {
+  content: '´';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6em;
+  color: #f3f4f6;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+}
+
+/* Estilos para teclas especiais (ENTER e BACKSPACE) */
+.special-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  color: white;
+  font-weight: bold;
+}
+
+.special-icon {
+  font-size: 14px;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+
+.special-text {
+  font-size: 7px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1px;
+}
+
+.special-arrow {
+  font-size: 8px;
+  line-height: 1;
+}
+
+/* Media queries para responsividade */
+@media (max-width: 768px) {
+  .keyboard {
+    gap: 2px;
+    margin: 3px auto;
+    padding: 0 3px;
+  }
+
+  .keyboard-row {
+    gap: 2px;
+  }
+
+  .key {
+    min-width: 30px;
+    height: 55px;
+    font-size: 10px;
+    padding: 2px;
+  }
+
+  .key.special {
+    font-size: 8px;
+    min-width: 70px;
+    height: 44px;
+  }
+
+  .special-icon {
+    font-size: 12px;
+  }
+
+  .special-text {
+    font-size: 7px;
+  }
+
+  .special-arrow {
+    font-size: 9px;
+  }
+
+  .special-key {
+    gap: 2px;
+  }
+
+  .key-emoji {
+    font-size: 20px;
+  }
+
+  .key-letter {
+    font-size: 9px;
+    padding: 1px 3px;
+  }
+
+  /* Ajustes para modo aprendiz em celular - igual ao LIBRAS */
+  .keyboard.aprendiz .key {
+    height: 55px;
+    min-width: 30px;
+  }
+
+  .keyboard.aprendiz .key-emoji {
+    font-size: 20px;
+  }
+
+  .keyboard.aprendiz .key-letter {
+    font-size: 9px;
+    padding: 1px 2px;
+  }
+
+  .keyboard.aprendiz {
+    gap: 1px;
+    margin: 2px auto 0;
+    padding: 0 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .keyboard {
+    gap: 2px;
+    margin: 2px auto;
+    padding: 0 2px;
+  }
+
+  .keyboard-row {
+    gap: 2px;
+  }
+
+  .key {
+    min-width: 24px;
+    height: 50px;
+    font-size: 9px;
+    padding: 2px;
+    border-width: 2px;
+  }
+
+  .key.special {
+    font-size: 7px;
+    min-width: 65px;
+    height: 38px;
+    gap: 1px;
+  }
+
+  .special-icon {
+    font-size: 11px;
+  }
+
+  .special-text {
+    font-size: 6px;
+  }
+
+  .special-arrow {
+    font-size: 8px;
+  }
+
+  .special-key {
+    gap: 1px;
+  }
+
+  .key-emoji {
+    font-size: 18px;
+  }
+
+  .key-letter {
+    font-size: 8px;
+    padding: 1px 2px;
+  }
+
+  /* Ajustes para modo aprendiz em celular pequeno - igual ao LIBRAS */
+  .keyboard.aprendiz .key {
+    height: 50px;
+    min-width: 24px;
+  }
+
+  .keyboard.aprendiz .key-emoji {
+    font-size: 18px;
+  }
+
+  .keyboard.aprendiz .key-letter {
+    font-size: 8px;
+    padding: 1px 2px;
+  }
+
+  .keyboard.aprendiz {
+    gap: 1px;
+    margin: 2px auto 0;
+    padding: 0 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .keyboard {
+    gap: 2px;
+    margin: 2px auto;
+    padding: 0 2px;
+  }
+
+  .key {
+    min-width: 24px;
+    height: 34px;
+    font-size: 8px;
+    padding: 1px;
+  }
+
+  .key.special {
+    min-width: 58px;
+    height: 34px;
+  }
+
+  .special-icon {
+    font-size: 10px;
+  }
+
+  .special-text {
+    font-size: 6px;
+  }
+
+  .special-arrow {
+    font-size: 7px;
+  }
+
+  .special-key {
+    gap: 1px;
+  }
+
+  .key-emoji {
+    font-size: 16px;
+  }
+
+  .key-letter {
+    font-size: 7px;
+    padding: 1px 2px;
+  }
+}
+
+/* Para tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .keyboard {
+    gap: 3px;
+    margin: 6px auto;
+    padding: 0 5px;
+    max-width: 750px;
+  }
+
+  .keyboard-row {
+    gap: 3px;
+  }
+
+  .key {
+    min-width: 42px;
+    height: 56px;
+    font-size: 12px;
+    padding: 4px;
+  }
+
+  .key.special {
+    font-size: 10px;
+    min-width: 95px;
+    height: 56px;
+  }
+
+  .special-icon {
+    font-size: 15px;
+  }
+
+  .special-text {
+    font-size: 9px;
+  }
+
+  .special-arrow {
+    font-size: 11px;
+  }
+
+  .special-key {
+    gap: 3px;
+  }
+
+  .key-emoji {
+    font-size: 28px;
+  }
+
+  .key-letter {
+    font-size: 11px;
+    padding: 3px 5px;
+  }
+
+  /* Ajustes para modo aprendiz em tablet */
+  .keyboard.aprendiz .key {
+    height: 64px;
+    min-width: 46px;
+  }
+
+  .keyboard.aprendiz .key-emoji {
+    font-size: 26px;
+  }
+
+  .keyboard.aprendiz .key-letter {
+    font-size: 13px;
+    padding: 3px 6px;
+  }
+}
+
+/* Para telas grandes (PC) */
+@media (min-width: 1024px) {
+  .keyboard {
+    gap: 4px;
+    margin: 8px auto;
+    max-width: 800px;
+  }
+
+  .keyboard-row {
+    gap: 4px;
+  }
+
+  .key {
+    min-width: 46px;
+    height: 60px;
+    font-size: 13px;
+    padding: 4px;
+  }
+
+  .key.special {
+    font-size: 11px;
+    min-width: 105px;
+    height: 60px;
+  }
+
+  .special-icon {
+    font-size: 16px;
+  }
+
+  .special-text {
+    font-size: 10px;
+  }
+
+  .special-arrow {
+    font-size: 12px;
+  }
+
+  .special-key {
+    gap: 4px;
+  }
+
+  .key-emoji {
+    font-size: 30px;
+  }
+
+  .key-letter {
+    font-size: 12px;
+    padding: 3px 5px;
+  }
+
+  /* Ajustes para modo aprendiz em PC */
+  .keyboard.aprendiz .key {
+    height: 70px;
+    min-width: 52px;
+  }
+
+  .keyboard.aprendiz .key-emoji {
+    font-size: 28px;
+  }
+
+  .keyboard.aprendiz .key-letter {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .keyboard {
+    max-width: 850px;
+    gap: 5px;
+  }
+
+  .keyboard-row {
+    gap: 5px;
+  }
+
+  .key {
+    min-width: 50px;
+    height: 64px;
+    font-size: 14px;
+    padding: 5px;
+  }
+
+  .key.special {
+    min-width: 115px;
+    height: 64px;
+  }
+
+  .special-icon {
+    font-size: 18px;
+  }
+
+  .special-text {
+    font-size: 11px;
+  }
+
+  .special-arrow {
+    font-size: 13px;
+  }
+
+  .special-key {
+    gap: 5px;
+  }
+
+  .key-emoji {
+    font-size: 32px;
+  }
+
+  .key-letter {
+    font-size: 13px;
+    padding: 3px 6px;
+  }
+}
